@@ -2,4 +2,9 @@
 <resources>
     <string name="new_scan">Nuova scansione</string>
     <string name="no_scan">Nessuna scansione presente</string>
+    <string name="preview">Preview</string>
+    <string name="options">Opzioni</string>
+    <string name="menu_language">Lingua</string>
+    <string name="menu_theme">Tema</string>
+
 </resources>
