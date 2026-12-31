@@ -6,5 +6,7 @@
     <string name="options">Opzioni</string>
     <string name="menu_language">Lingua</string>
     <string name="menu_theme">Tema</string>
-
+    <string name="from_gallery">Scegli dalla galleria</string>
+    <string name="from_camera">Scatta una foto</string>
+    <string name="error_copy">Impossibile aprire l\'immagine</string>
 </resources>

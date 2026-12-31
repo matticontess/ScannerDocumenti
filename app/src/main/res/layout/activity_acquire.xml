@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:gravity="center"
+    tools:context=".AcquireActivity">
+
+    <Button
+        android:id="@+id/btnGallery"
+        android:layout_width="260dp"
+        android:layout_height="100dp"
+        android:text="@string/from_gallery"
+        android:layout_marginBottom="5dp"
+        app:iconGravity="textStart"
+        app:iconPadding="15dp"
+        app:icon="@drawable/ic_gallery"
+        app:iconSize="48dp"
+        app:cornerRadius="20dp"
+        app:backgroundTint="#3B82F6"
+        />
+
+    <Button
+        android:id="@+id/btnCamera"
+        android:layout_width="260dp"
+        android:layout_height="100dp"
+        android:text="@string/from_camera"
+        android:layout_marginTop="15dp"
+        app:iconGravity="textStart"
+        app:iconPadding="12dp"
+        app:icon="@drawable/ic_camera"
+        app:iconSize="48dp"
+        app:cornerRadius="20dp"
+        app:backgroundTint="#3B82F6"
+        />
+
+    <!-- TODO: definire i colori in colors.xml-->
+
+
+</LinearLayout>
