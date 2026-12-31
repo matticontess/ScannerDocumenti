@@ -9,4 +9,5 @@
     <string name="from_gallery">Scegli dalla galleria</string>
     <string name="from_camera">Scatta una foto</string>
     <string name="error_copy">Impossibile aprire l\'immagine</string>
+    <string name="photo_fault">Impossibile modificare</string>
 </resources>

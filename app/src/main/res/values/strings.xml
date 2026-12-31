@@ -11,4 +11,5 @@
     <string name="from_gallery">Choose from gallery</string>
     <string name="from_camera">Take a photo</string>
     <string name="error_copy">Cannot open the picture</string>
+    <string name="photo_fault">Unable to edit</string>
 </resources>
