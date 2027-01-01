@@ -6,9 +6,14 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.graphics.Canvas;
+import android.graphics.ColorMatrix;
+import android.graphics.ColorMatrixColorFilter;
 import android.graphics.Matrix;
+import android.graphics.Paint;
 import android.media.ExifInterface;
 import android.os.Bundle;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.Toast;
 
@@ -18,6 +23,7 @@ public class EditorActivity extends AppCompatActivity {
     private ImageView imgEditor;
     private String path;
     private Bitmap originalBitmap;
+    private Button btnGrigi, btnOriginale, btnContrasto, btnBN;
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
@@ -32,6 +38,31 @@ public class EditorActivity extends AppCompatActivity {
         originalBitmap=loadBitmap(path);
         originalBitmap=fixOrientation(originalBitmap, path);
         imgEditor.setImageBitmap(originalBitmap);
+
+        btnGrigi = findViewById(R.id.btnGrigi);
+        btnGrigi.setOnClickListener(v-> {
+            ColorMatrix cm = new ColorMatrix();
+            cm.setSaturation(0);
+            imgEditor.setImageBitmap(applyFilter(cm));
+        });
+
+        btnOriginale = findViewById(R.id.btnOriginale);
+        btnOriginale.setOnClickListener(v->{
+            imgEditor.setImageBitmap(originalBitmap);
+        });
+
+        btnContrasto = findViewById(R.id.btnContrasto);
+        btnContrasto.setOnClickListener(v->{
+            imgEditor.setImageBitmap(applyFilter(contrastMatrix(1.5F)));
+        });
+
+        btnBN = findViewById(R.id.btnBN);
+        btnBN.setOnClickListener(v ->{
+            ColorMatrix cm = new ColorMatrix();
+            cm.setSaturation(0);
+            cm.postConcat(contrastMatrix(10));
+            imgEditor.setImageBitmap(applyFilter(cm));
+        });
     }
 
     private Bitmap loadBitmap(String path){
@@ -71,5 +102,24 @@ public class EditorActivity extends AppCompatActivity {
             return toFix;
         }
 
+    }
+
+    private Bitmap applyFilter(ColorMatrix matrix){
+        Bitmap bm = Bitmap.createBitmap(originalBitmap.getWidth(), originalBitmap.getHeight(), Bitmap.Config.ARGB_8888);
+        Canvas canva = new Canvas(bm);
+        Paint paint = new Paint();
+        paint.setColorFilter(new ColorMatrixColorFilter(matrix));
+        canva.drawBitmap(originalBitmap,0,0,paint);
+        return bm;
+    }
+
+    private ColorMatrix contrastMatrix(float c){
+        float t=128*(1-c);
+        return new ColorMatrix(new float[]{
+                c, 0, 0, 0, t,
+                0, c, 0, 0, t,
+                0, 0, c, 0, t,
+                0, 0, 0, 1, 0,
+        });
     }
 }

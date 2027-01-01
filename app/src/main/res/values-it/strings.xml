@@ -10,4 +10,8 @@
     <string name="from_camera">Scatta una foto</string>
     <string name="error_copy">Impossibile aprire l\'immagine</string>
     <string name="photo_fault">Impossibile modificare</string>
+    <string name="originale">Originale</string>
+    <string name="grigi">Grigi</string>
+    <string name="contrasto">Contrasto</string>
+    <string name="bianco_nero">B/N</string>
 </resources>

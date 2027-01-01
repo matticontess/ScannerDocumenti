@@ -12,4 +12,8 @@
     <string name="from_camera">Take a photo</string>
     <string name="error_copy">Cannot open the picture</string>
     <string name="photo_fault">Unable to edit</string>
+    <string name="originale">Original</string>
+    <string name="grigi">Greys</string>
+    <string name="bianco_nero">B/W</string>
+    <string name="contrasto">Contrast</string>
 </resources>
